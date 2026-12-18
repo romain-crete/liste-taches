@@ -1,37 +1,83 @@
-// Ma liste de tâches — app.js
+// Ma liste de tâches — app.js (fiche 4)
 
-// 1. Sélectionner le titre et changer son texte
-const titrePrincipal = document.querySelector("h1");
-titrePrincipal.textContent = "Mes tâches du jour ";
+// ===== DONNÉES =====
+const taches = [
+  {
+    id: 1,
+    texte: "Faire les courses",
+    terminee: false,
+    date: Date.now() - 3000,
+  },
+  {
+    id: 2,
+    texte: "Réviser JavaScript",
+    terminee: true,
+    date: Date.now() - 2000,
+  },
+  {
+    id: 3,
+    texte: "Ranger le bureau",
+    terminee: false,
+    date: Date.now() - 1000,
+  },
+];
 
-// 2. Sélectionner toutes les tâches (une NodeList)
-const taches = document.querySelectorAll(".tache");
-console.log(`Nombre de tâches : ${taches.length}`);
-
-// 3. Le compteur
+// ===== ÉLÉMENTS DE LA PAGE =====
+const liste = document.querySelector(".liste-taches");
 const compteur = document.querySelector(".compteur");
 
-//  4 et 5. Ajouter une puce devant chaque tâche, puis afficher son texte
-taches.forEach((t) => {
-  t.textContent = "📌 " + t.textContent;
-  console.log("Tâche : ", t.textContent);
-});
+// ===== FONCTIONS =====
 
-// 6. Marquer la première tâche comme terminée
-const premiereTache = document.querySelector(".tache");
-premiereTache.classList.add("done");
-premiereTache.dataset.status = "done";
-
-// 7. Compter les tâches terminées et en cours grâce à data-status
-let tachesTerminees = 0;
-let tachesEnCours = 0;
-
-for (const tache of taches) {
-  if (tache.dataset.status === "done") {
-    tachesTerminees += 1;
-  } else {
-    tachesEnCours += 1;
+// Crée le <li> d'une tâche (sans l'ajouter à la page) et le renvoie
+function creerElementTache(tache) {
+  const li = document.createElement("li");
+  li.classList.add("tache");
+  li.dataset.id = tache.id;
+  if (tache.terminee) {
+    li.classList.add("done");
   }
+
+  const span = document.createElement("span");
+  span.classList.add("tache-texte");
+  span.textContent = tache.texte;
+
+  const btnSupprimer = document.createElement("button");
+  btnSupprimer.classList.add("btn-supprimer");
+  btnSupprimer.textContent = "Supprimer";
+  btnSupprimer.setAttribute("aria-label", "Supprimer : " + tache.texte);
+  btnSupprimer.addEventListener("click", () => {
+    supprimerTache(tache.id);
+  });
+
+  li.append(span, btnSupprimer);
+
+  return li;
 }
 
-compteur.textContent = `Tâches : ${tachesTerminees} terminée(s), ${tachesEnCours} en cours`;
+// Vide la liste, puis crée un <li> pour chaque tâche du tableau
+function afficherTaches() {
+  liste.replaceChildren();
+  taches.forEach((tache) => {
+    liste.append(creerElementTache(tache));
+  });
+  mettreAJourCompteur();
+}
+
+// Retire une tâche du tableau grâce à son identifiant, puis réaffiche
+function supprimerTache(id) {
+  const index = taches.findIndex((tache) => tache.id === id);
+  if (index !== -1) {
+    taches.splice(index, 1);
+  }
+  afficherTaches();
+}
+
+// Calcule le compteur à partir des données (pas à partir de la page)
+function mettreAJourCompteur() {
+  const terminees = taches.filter((tache) => tache.terminee).length;
+  const enCours = taches.length - terminees;
+  compteur.textContent = `${terminees} terminée(s), ${enCours} en cours`;
+}
+
+// ===== DÉMARRAGE =====
+afficherTaches();

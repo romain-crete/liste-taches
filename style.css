@@ -43,13 +43,42 @@ h1 {
 .tache {
   padding: 12px 15px;
   border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .tache:last-child {
   border-bottom: none;
 }
 
-.done {
+.done .tache-texte {
   text-decoration: line-through;
   color: #6b7280;
+}
+
+.tache button {
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn-supprimer {
+  background-color: grey;
+  transition: 0.2s;
+}
+
+.btn-supprimer:hover {
+  background-color: rgb(228, 112, 112);
+  transform: scale(1.05);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
 }
