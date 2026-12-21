@@ -10,10 +10,28 @@
   <body>
     <main class="container">
       <h1>Ma liste de tâches</h1>
-      <p aria-live="polite" class="compteur">Chargement… </p>
-      <ul class="liste-taches">
 
-      </ul>
+      <!-- Compteur -->
+      <p aria-live="polite" class="compteur">Chargement…</p>
+
+      <!-- Ajout de tâches -->
+      <div class="zone-ajout">
+        <button
+          id="btn-nouvelle-tache"
+          aria-expanded="false"
+          aria-controls="formulaire-ajout"
+        >
+          + Nouvelle tâche
+        </button>
+        <div id="formulaire-ajout" class="formulaire-ajout" hidden>
+          <label for="champ-nouvelle-tache">Nouvelle tâche</label>
+          <input type="text" id="champ-nouvelle-tache" autocomplete="off" />
+          <button id="btn-ajouter">Ajouter</button>
+        </div>
+      </div>
+
+      <!-- liste de tâches -->
+      <ul class="liste-taches"></ul>
     </main>
   </body>
 </html>

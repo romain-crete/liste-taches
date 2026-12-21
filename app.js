@@ -25,6 +25,11 @@ const taches = [
 // ===== ÉLÉMENTS DE LA PAGE =====
 const liste = document.querySelector(".liste-taches");
 const compteur = document.querySelector(".compteur");
+// Ajouter tâche
+const btnNouvelleTache = document.querySelector("#btn-nouvelle-tache");
+const formulaireAjout = document.querySelector("#formulaire-ajout");
+const champNouvelleTache = document.querySelector("#champ-nouvelle-tache");
+const btnAjouter = document.querySelector("#btn-ajouter");
 
 // ===== FONCTIONS =====
 
@@ -78,6 +83,51 @@ function mettreAJourCompteur() {
   const enCours = taches.length - terminees;
   compteur.textContent = `${terminees} terminée(s), ${enCours} en cours`;
 }
+
+// Ajoute la tâche saisie dans le champ
+
+function ajouterTache() {
+  const Saisie = champNouvelleTache.value.trim();
+  if (Saisie === "") {
+    champNouvelleTache.focus();
+    return;
+  }
+
+  const maintenant = Date.now();
+  taches.push({
+    id: maintenant,
+    texte: Saisie,
+    terminee: false,
+    date: maintenant,
+  });
+  afficherTaches();
+  champNouvelleTache.value = "";
+  champNouvelleTache.focus();
+}
+
+// ===== ÉVÉNEMENTS  =====
+
+// Montrer ou cacher la zone d'ajout
+btnNouvelleTache.addEventListener("click", function () {
+  formulaireAjout.hidden = !formulaireAjout.hidden;
+  champNouvelleTache.focus();
+  btnNouvelleTache.setAttribute(
+    "aria-expanded",
+    formulaireAjout.hidden ? "false" : "true",
+  );
+  if (!formulaireAjout.hidden) {
+  }
+});
+
+// Ajouter au clic sur le bouton…
+btnAjouter.addEventListener("click", ajouterTache);
+
+// … ou avec la touche Entrée dans le champ
+champNouvelleTache.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    ajouterTache();
+  }
+});
 
 // ===== DÉMARRAGE =====
 afficherTaches();
